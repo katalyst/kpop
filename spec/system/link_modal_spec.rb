@@ -11,7 +11,7 @@ RSpec.describe "Modal opened from link" do
 
   def open_modal
     visit root_path
-    page.driver.browser.network.wait_for_idle
+    page.driver.browser.network.wait_idle
 
     # Open modal
     click_link("Modal")
@@ -235,7 +235,7 @@ RSpec.describe "Modal opened from link" do
 
   it "debounces double open requests" do
     visit root_path
-    page.driver.browser.network.wait_for_idle
+    page.driver.browser.network.wait_idle
 
     # Open two modals
     click_link("Delay 0.5")

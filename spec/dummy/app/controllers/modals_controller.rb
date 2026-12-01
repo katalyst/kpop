@@ -11,7 +11,9 @@ class ModalsController < ApplicationController
     when "close"
       resume_or_redirect_back_or_to(root_path, status: :see_other)
     when "error"
-      render :show, locals: { name: "error", error: true }, status: :unprocessable_content
+      respond_to do |format|
+        format.html { render :show, locals: { name: "error", error: true }, status: :unprocessable_content }
+      end
     when "page"
       redirect_to(test_path, status: :see_other)
     when "modal"

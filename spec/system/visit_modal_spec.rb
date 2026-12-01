@@ -7,7 +7,7 @@ RSpec.describe "Modal opened by Turbo.visit" do
 
   def visit_root
     visit root_path
-    page.driver.browser.network.wait_for_idle
+    page.driver.browser.network.wait_idle
 
     # A page render replaces the body, so the marker shows whether the page stayed
     page.execute_script("document.body.dataset.marker = ''")
@@ -146,7 +146,7 @@ RSpec.describe "Modal opened by Turbo.visit" do
     # Restoring the cached root page should not reload the cancelled modal
     page.go_back
     expect(page).to have_text("Hello world!")
-    page.driver.browser.network.wait_for_idle
+    page.driver.browser.network.wait_idle
     expect(page).to have_no_modal
   end
 
